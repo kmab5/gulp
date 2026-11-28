@@ -18,7 +18,7 @@ See [`docs/UI_FEEDBACK_AUDIT.md`](docs/UI_FEEDBACK_AUDIT.md) for every onboardin
 
 ## Package identity and signed releases
 
-The application ID and Kotlin packages are now `com.kmab.gulp`. The release signing key is expected as the ignored root file `build-key`; local passwords go in ignored `keystore.properties`. See [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md) before the first release build. Routine CI builds are debug-only and require no signing key.
+The application ID and Kotlin packages are `com.kmab.gulp`. Tag pushes publish signed architecture-specific and universal APKs to GitHub Releases after CI passes. Branch and pull request builds use debug signing. See the [release signing guide](docs/logs/RELEASE_SIGNING.md).
 
 ## First compilation — Android Studio
 

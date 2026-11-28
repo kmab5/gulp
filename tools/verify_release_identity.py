@@ -19,6 +19,6 @@ ignore=(ROOT/'.gitignore').read_text()
 for name in ('/build-key','/build-key.*','/keystore.properties','.kotlin/','*.jks'):
     assert name in ignore, name
 ci=(ROOT/'.github/workflows/android-ci.yml').read_text()
-assert ':app:assembleDebug' in ci and ':app:assembleRelease' not in ci
+assert ':app:assembleDebug' in ci and ':app:assembleRelease -PsplitApks=true' in ci
 assert (ROOT/'docs/logs/RELEASE_SIGNING.md').is_file()
 print('PASS: package migration, Kotlin collision fix, release-signing and ignore contracts')

@@ -22,7 +22,7 @@ notepad keystore.properties
 
 Set `storePassword` and `keyPassword` to the real values you chose, and `keyAlias=gulp` (the alias used in the keytool command). If keytool only prompted for one password, both values are normally the same. Do not include quotation marks around property values.
 
-Both `build-key` and `keystore.properties` are ignored by Git. The properties file stores passwords in plaintext: protect your workstation, and store a backup of the key plus credentials separately in a secure password manager or encrypted offline storage. Never upload them to GitHub or share them in a chat. `.gitignore` does not remove files that were already committed; if secrets were previously committed, revoke/rotate and remove them from history.
+Both `build-key` and `keystore.properties` are ignored by Git. The properties file stores passwords in plaintext. Protect your workstation and keep a secure backup of the key and its credentials. Keep both files out of Git, logs, and chat.
 
 ## Build
 
@@ -32,9 +32,13 @@ Both `build-key` and `keystore.properties` are ignored by Git. The properties fi
 ./gradlew :app:assembleRelease :app:bundleRelease -Dorg.gradle.java.home="D:/Code/java/jdk-21.0.12.1"
 ```
 
-A release **requires** both local files and the three values. The build fails with an explanatory message when they're missing; it never silently emits an unsigned release package. Debug builds do not need release credentials. GitHub Actions intentionally runs debug tests/builds only; no signing credentials are placed in CI.
+A release requires both signing files and all three properties. Branch and pull request builds use debug signing.
 
-Expected output:
+## GitHub tag releases
+
+Pushing a tag publishes signed APKs for armeabi-v7a, arm64-v8a, x86, x86_64, and universal after CI passes. The release job reads two encrypted repository Actions secrets. Set `RELEASE_KEYSTORE_BASE64` to the base64 encoding of the complete `build-key` file and `RELEASE_PROPERTIES_BASE64` to the base64 encoding of the complete `keystore.properties` file. To reproduce the release APK set locally, run `./gradlew :app:assembleRelease -PsplitApks=true`.
+
+The local build commands without `-PsplitApks=true` produce these files:
 - `app/build/outputs/apk/release/app-release.apk`
 - `app/build/outputs/bundle/release/app-release.aab`
 

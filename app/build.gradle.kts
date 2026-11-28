@@ -27,7 +27,7 @@ val verifyReleaseSigning by tasks.registering {
     doLast {
         check(releaseSigningReady) {
             "Release signing is not configured. Put build-key and keystore.properties " +
-                "at the repository root; see docs/RELEASE_SIGNING.md. " +
+                "at the repository root; see docs/logs/RELEASE_SIGNING.md. " +
                 "Debug builds do not require a release key."
         }
     }
@@ -45,9 +45,18 @@ android {
         applicationId = "com.kmab.gulp"
         minSdk = 28
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.7.0"
+        versionCode = 16
+        versionName = "0.7.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    splits {
+        abi {
+            isEnable = providers.gradleProperty("splitApks").orNull == "true"
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            isUniversalApk = true
+        }
     }
 
     signingConfigs {
